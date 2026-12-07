@@ -1,0 +1,17 @@
+{
+  "name": "dev-suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dev Suite — one Next.js app, three tools: Internship Tracker, OSS Pulse (GitHub dashboard) and a mock API server with admin UI. One localhost.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "next": "15.3.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  }
+}

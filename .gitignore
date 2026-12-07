@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+*.log
+
+# Runtime data stores (seeded on first run)
+data/tracker.json
+data/mocks.json
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
