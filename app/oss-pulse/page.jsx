@@ -16,6 +16,7 @@ export default function Home() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   const load = useCallback(async (name) => {
     setLoading(true);
@@ -23,6 +24,7 @@ export default function Home() {
     try {
       const result = await fetchDashboard(name.trim());
       setData(result);
+      setLastUpdated(new Date());
     } catch (err) {
       setData(null);
       if (err.message === "not_found") {
@@ -153,7 +155,20 @@ export default function Home() {
               <div className="value">{stats.issuesTotal}</div>
               <div className="label">Issues authored</div>
             </div>
+            <div className="stat">
+              <div className="value">{summary.openIssues}</div>
+              <div className="label">Open issues &amp; PRs</div>
+            </div>
           </section>
+
+          <p style={{ marginTop: 18, color: "var(--text-muted)", fontFamily: "'JetBrains Mono', monospace", fontSize: 12.5, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <span>
+              ● Live from the GitHub API{lastUpdated ? ` · Updated ${lastUpdated.toLocaleTimeString()}` : ""}
+            </span>
+            <button type="button" className="ghost" onClick={() => load(username)} disabled={loading}>
+              ↻ Refresh
+            </button>
+          </p>
 
           <div className="grid2">
             <section className="panel">
